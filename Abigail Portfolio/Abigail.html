@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abegail Alarcon | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style id="app-style">
+        :root {
+            --light-purple: #e6d7ff;
+            --medium-purple: #b695f8;
+            --dark-purple: #9b6dff;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-purple);
+        }
+        
+        .section {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+        }
+        
+        .section.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background-color: var(--dark-purple);
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+        
+        .nav-item:hover::after, .nav-item.active::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .profile-img {
+            transition: transform 0.5s ease-in-out;
+            cursor: pointer;
+            width: 400px !important;
+            height: 400px !important;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+        
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.3s ease;
+        }
+        
+        #lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            transform: scale(0.9);
+            animation: zoomIn 0.3s forwards;
+        }
+        
+        @keyframes zoomIn {
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        .skills-icon, .talent-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        .mobile-menu {
+            transition: transform 0.5s ease;
+            transform: translateX(-100%);
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .hamburger div {
+            height: 2px;
+            margin: 6px 0;
+            transition: 0.4s;
+        }
+        
+        .hamburger.active div:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        
+        .hamburger.active div:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active div:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full bg-white bg-opacity-90 backdrop-filter backdrop-blur-sm z-50 shadow-md">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="text-xl font-bold text-purple-800">
+                    <span class="bg-gradient-to-r from-purple-500 to-purple-800 text-transparent bg-clip-text">Abgail</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-item active text-purple-800 hover:text-purple-600 font-medium transition">Home</a>
+                    <a href="#about" class="nav-item text-purple-800 hover:text-purple-600 font-medium transition">About Me</a>
+                    <a href="#skills" class="nav-item text-purple-800 hover:text-purple-600 font-medium transition">Skills</a>
+                    <a href="#talent" class="nav-item text-purple-800 hover:text-purple-600 font-medium transition">My Talent</a>
+                    <a href="#contact" class="nav-item text-purple-800 hover:text-purple-600 font-medium transition">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menuBtn" class="hamburger focus:outline-none">
+                        <div class="w-6 bg-purple-800"></div>
+                        <div class="w-6 bg-purple-800"></div>
+                        <div class="w-6 bg-purple-800"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="mobile-menu fixed top-16 left-0 h-screen w-3/4 bg-white shadow-lg z-40 p-4 md:hidden">
+            <div class="flex flex-col space-y-6 mt-8">
+                <a href="#home" class="mobile-nav-item text-purple-800 hover:text-purple-600 font-medium text-lg">Home</a>
+                <a href="#about" class="mobile-nav-item text-purple-800 hover:text-purple-600 font-medium text-lg">About Me</a>
+                <a href="#skills" class="mobile-nav-item text-purple-800 hover:text-purple-600 font-medium text-lg">Skills</a>
+                <a href="#talent" class="mobile-nav-item text-purple-800 hover:text-purple-600 font-medium text-lg">My Talent</a>
+                <a href="#contact" class="mobile-nav-item text-purple-800 hover:text-purple-600 font-medium text-lg">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="Enlarged Image">
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="section min-h-screen pt-24 pb-16 flex items-center">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-purple-900">
+                        Hi, I'm <span class="bg-gradient-to-r from-purple-600 to-purple-900 text-transparent bg-clip-text">Abigail Alarcon</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-700 mb-8">Computer Science Student & Aspiring Developer</p>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#about" class="px-6 py-3 bg-purple-700 text-white rounded-full hover:bg-purple-800 transition transform hover:-translate-y-1">
+                            Learn More
+                        </a>
+                        <a href="#contact" class="px-6 py-3 border-2 border-purple-700 text-purple-700 rounded-full hover:bg-purple-700 hover:text-white transition transform hover:-translate-y-1">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-purple-400 to-purple-700 animate-pulse blur-md"></div>
+                        <img 
+                            src="./Abi3.jpg" 
+                            alt="Abegail Alarcon" 
+                            class="profile-img rounded-full w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-white shadow-lg relative"
+                            onclick="openLightbox(this.src)"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-purple-900 relative">
+                About Me
+                <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-purple-600 rounded-full mt-2"></span>
+            </h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/3 flex justify-center mb-10 md:mb-0">
+                    <div class="relative">
+                        <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-purple-400 to-purple-700 animate-pulse blur-md"></div>
+                        <img 
+                            src="./Abi1.jpg" 
+                            alt="Abegail Alarcon About Me" 
+                            class="profile-img rounded-full w-48 h-48 md:w-64 md:h-64 object-cover border-4 border-white shadow-lg relative"
+                            onclick="openLightbox(this.src)"
+                        >
+                    </div>
+                </div>
+                <div class="md:w-2/3 md:pl-12">
+                    <div class="bg-purple-50 p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-purple-800">Personal Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-10 text-purple-600">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Name:</h4>
+                                    <p>Abegail A. Alarcon</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-10 text-purple-600">
+                                    <i class="fas fa-birthday-cake"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Age & Birthday:</h4>
+                                    <p>19 years old (September 25, 2006)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-10 text-purple-600">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Location:</h4>
+                                    <p>Barangay Matictic Proper, Norzagaray, Bulacan</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-10 text-purple-600">
+                                    <i class="fas fa-pray"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Religion:</h4>
+                                    <p>INC (Iglesia Ni Cristo)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-10 text-purple-600">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Education:</h4>
+                                    <p>Bachelor of Science in Computer Studies at Norzagaray College</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-purple-900 relative">
+                My Skills
+                <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-purple-600 rounded-full mt-2"></span>
+            </h2>
+            <div class="flex flex-col md:flex-row items-center bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:w-1/3 bg-purple-100 p-8 flex justify-center">
+                    <div class="skills-icon text-purple-600 text-9xl">
+                        <i class="fas fa-volleyball-ball"></i>
+                    </div>
+                </div>
+                <div class="md:w-2/3 p-8">
+                    <h3 class="text-2xl font-bold text-purple-800 mb-4">Volleyball</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        I didn't really know how to play volleyball at first, but it became my favorite because when I was in INC, they held games that included volleyball. I decided to give it a try and realized that I actually knew how to play, so I started playing volleyball since then. It has become one of my passions, helping me stay active while connecting with others who share the same interest.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Team Sport</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Physical Activity</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Coordination</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Team Building</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Talent Section -->
+    <section id="talent" class="section py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-purple-900 relative">
+                My Talent
+                <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-purple-600 rounded-full mt-2"></span>
+            </h2>
+            <div class="flex flex-col md:flex-row items-center bg-purple-50 rounded-xl shadow-lg overflow-hidden">
+                <div class="md:w-2/3 p-8 order-2 md:order-1">
+                    <h3 class="text-2xl font-bold text-purple-800 mb-4">Singing</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Ever since I was a child, I already knew how to sing. I grew to love it, and until now, I still enjoy singing. Music has always been a significant part of my life, allowing me to express myself in ways that words alone cannot. Singing helps me relax and brings joy not only to myself but also to those around me.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Vocal Expression</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Musical Talent</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Performance</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Creativity</span>
+                    </div>
+                </div>
+                <div class="md:w-1/3 bg-purple-100 p-8 flex justify-center order-1 md:order-2">
+                    <div class="talent-icon text-purple-600 text-9xl">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-purple-900 relative">
+                Contact Me
+                <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-purple-600 rounded-full mt-2"></span>
+            </h2>
+            <div class="flex flex-col md:flex-row items-center bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:w-1/3 flex justify-center p-8">
+                    <div class="relative">
+                        <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-purple-400 to-purple-700 animate-pulse blur-md"></div>
+                        <img 
+                            src="./Abi2.jpg" 
+                            alt="Contact Abegail" 
+                            class="profile-img rounded-full w-48 h-48 md:w-56 md:h-56 object-cover border-4 border-white shadow-lg relative"
+                            onclick="openLightbox(this.src)"
+                        >
+                    </div>
+                </div>
+                <div class="md:w-2/3 p-8">
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-semibold text-purple-900">Email</h4>
+                                <a href="mailto:Abegailalarcon342@gmail.com" class="text-purple-700 hover:text-purple-900 hover:underline transition">
+                                    Abegailalarcon342@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-semibold text-purple-900">Address</h4>
+                                <p class="text-gray-700">
+                                    Barangay Matictic Proper, Norzagaray, Bulacan
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-semibold text-purple-900">Phone</h4>
+                                <a href="tel:09560475330" class="text-purple-700 hover:text-purple-900 hover:underline transition">
+                                    09560475330
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex space-x-4">
+                        <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-purple-600 hover:bg-purple-700 flex items-center justify-center text-white transition transform hover:-translate-y-1">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-purple-600 hover:bg-purple-700 flex items-center justify-center text-white transition transform hover:-translate-y-1">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-purple-600 hover:bg-purple-700 flex items-center justify-center text-white transition transform hover:-translate-y-1">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 rounded-full bg-purple-600 hover:bg-purple-700 flex items-center justify-center text-white transition transform hover:-translate-y-1">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-purple-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">&copy; 2025 Abigail Alarcon | Portfolio</p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <a href="#home" class="text-purple-300 hover:text-white transition">Home</a>
+                <a href="#about" class="text-purple-300 hover:text-white transition">About</a>
+                <a href="#skills" class="text-purple-300 hover:text-white transition">Skills</a>
+                <a href="#talent" class="text-purple-300 hover:text-white transition">Talent</a>
+                <a href="#contact" class="text-purple-300 hover:text-white transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script id="app-script">
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Close mobile menu if open
+                document.getElementById('mobileMenu').classList.remove('active');
+                document.getElementById('menuBtn').classList.remove('active');
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav item
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', function() {
+            this.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Mobile menu item click handler
+        document.querySelectorAll('.mobile-nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                mobileMenu.classList.remove('active');
+                menuBtn.classList.remove('active');
+            });
+        });
+        
+        // Scroll animation for sections
+        const sections = document.querySelectorAll('.section');
+        
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Update active nav item based on current section
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('active');
+                        if (item.getAttribute('href') === `#${id}`) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+        
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Lightbox functionality
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            
+            lightboxImg.src = src;
+            lightbox.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            setTimeout(() => {
+                lightbox.style.opacity = '1';
+            }, 10);
+        }
+        
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.style.opacity = '0';
+            
+            setTimeout(() => {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+        
+        // Close lightbox with ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+        
+        // Make sure first section is visible on load
+        window.addEventListener('load', () => {
+            document.querySelector('#home').classList.add('visible');
+        });
+    </script>
+</body>
+</html>
